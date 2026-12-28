@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     name: Build and analyze
+    # Dependabot runs have no access to SONAR_TOKEN, so the analysis can only fail.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
